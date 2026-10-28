@@ -210,10 +210,12 @@ function Leaderboard() {
           ) : (
             <>
               {/* Table — from large screens up */}
-              <div className="hidden lg:block border border-line rounded-lg overflow-hidden">
+              <div className="hidden lg:block border border-line rounded-lg overflow-clip">
                 <table className="w-full">
-                  <thead>
-                    <tr className="text-faint text-[12px] bg-ink-2 border-b border-line">
+                  {/* Sticks under the nav. The rule is an inset shadow because
+                      collapsed table borders stay behind when the header moves. */}
+                  <thead className="sticky top-14 z-10 bg-ink-2 shadow-[inset_0_-1px_0_var(--color-line)]">
+                    <tr className="text-faint text-[12px]">
                       <th className="font-normal text-left py-2.5 pl-5 pr-2 w-14">#</th>
                       <th className="font-normal text-left py-2.5 px-2">User</th>
                       <th className="font-normal text-right py-2.5 px-3 w-24">Rating</th>

@@ -152,7 +152,7 @@ function Login() {
               type="submit"
               disabled={loading}
               className="w-full mt-6 py-2.5 rounded-md bg-paper text-ink font-medium text-[14.5px]
-                         hover:bg-white disabled:opacity-60 transition-colors"
+                         hover:bg-paper/85 disabled:opacity-60 transition-colors"
             >
               {loading ? "Signing in…" : "Sign in"}
             </button>

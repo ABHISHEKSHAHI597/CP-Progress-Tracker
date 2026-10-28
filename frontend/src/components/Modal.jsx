@@ -72,7 +72,7 @@ function Modal({ open, onClose, title, children }) {
         aria-label="Close"
         tabIndex={-1}
         onClick={onClose}
-        className="absolute inset-0 bg-black/70 backdrop-blur-[2px] cursor-default"
+        className="absolute inset-0 bg-black/70 [[data-theme=light]_&]:bg-black/40 backdrop-blur-[2px] cursor-default"
         style={{ animation: "overlay-in 180ms ease-out both" }}
       />
 

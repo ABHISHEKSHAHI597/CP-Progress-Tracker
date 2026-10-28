@@ -187,7 +187,7 @@ function ContestTracker() {
                   aria-pressed={active}
                   className="font-mono text-[13px] px-3 py-1.5 rounded-md border transition-colors"
                   style={{
-                    color: active ? "#0b0d10" : colour,
+                    color: active ? "var(--color-on-tier)" : colour,
                     background: active ? colour : "transparent",
                     borderColor: active ? colour : "var(--color-line)",
                   }}
@@ -264,7 +264,7 @@ function ContestTracker() {
                           />
                         ))}
 
-                        <CartesianGrid stroke="#1b1f26" vertical={false} />
+                        <CartesianGrid stroke="var(--color-line-soft)" vertical={false} />
 
                         <XAxis
                           dataKey="at"
@@ -277,8 +277,8 @@ function ContestTracker() {
                               year: "2-digit",
                             })
                           }
-                          tick={{ fill: "#5c626c", fontSize: 11, fontFamily: "IBM Plex Mono" }}
-                          axisLine={{ stroke: "#262b33" }}
+                          tick={{ fill: "var(--color-faint)", fontSize: 11, fontFamily: "IBM Plex Mono" }}
+                          axisLine={{ stroke: "var(--color-line)" }}
                           tickLine={false}
                           minTickGap={44}
                         />
@@ -287,7 +287,7 @@ function ContestTracker() {
                           domain={bounds}
                           ticks={ticks}
                           interval={0}
-                          tick={{ fill: "#5c626c", fontSize: 11, fontFamily: "IBM Plex Mono" }}
+                          tick={{ fill: "var(--color-faint)", fontSize: 11, fontFamily: "IBM Plex Mono" }}
                           axisLine={false}
                           tickLine={false}
                           width={48}
@@ -295,7 +295,7 @@ function ContestTracker() {
 
                         <Tooltip
                           content={<ChartTooltip />}
-                          cursor={{ stroke: "#3a414c", strokeWidth: 1 }}
+                          cursor={{ stroke: "var(--color-ring)", strokeWidth: 1 }}
                         />
 
                         <Line
@@ -319,20 +319,24 @@ function ContestTracker() {
               </section>
 
               {history.length > 0 && (
-                <section className="border border-line rounded-lg overflow-hidden">
-                  <div className="px-4 sm:px-5 py-3.5 border-b border-line bg-ink-2">
-                    <h3 className="text-[15px] font-semibold">
-                      Contest history
-                      <span className="text-faint font-normal ml-2 text-[13px]">
-                        {history.length}
-                      </span>
-                    </h3>
-                  </div>
-
-                  <div className="overflow-x-auto">
+                <section className="border border-line rounded-lg overflow-clip">
+                  {/* The table only needs to scroll sideways on phones; from sm
+                      up it fits, so the scroll box is dropped and the header
+                      can stick to the page under the nav. */}
+                  <div className="overflow-x-auto sm:overflow-visible">
                     <table className="w-full min-w-[560px]">
-                      <thead>
-                        <tr className="text-faint text-[12px] border-b border-line">
+                      <thead className="sm:sticky sm:top-14 z-10 bg-ink-2 shadow-[inset_0_-1px_0_var(--color-line)]">
+                        <tr className="shadow-[inset_0_-1px_0_var(--color-line)]">
+                          <th colSpan={4} className="font-normal text-left px-4 sm:px-5 py-3.5">
+                            <h3 className="text-[15px] font-semibold">
+                              Contest history
+                              <span className="text-faint font-normal ml-2 text-[13px]">
+                                {history.length}
+                              </span>
+                            </h3>
+                          </th>
+                        </tr>
+                        <tr className="text-faint text-[12px]">
                           <th className="font-normal text-left py-2.5 pl-4 sm:pl-5 pr-3">Contest</th>
                           <th className="font-normal text-right py-2.5 px-3 w-24">Rank</th>
                           <th className="font-normal text-right py-2.5 px-3 w-24">Rating</th>

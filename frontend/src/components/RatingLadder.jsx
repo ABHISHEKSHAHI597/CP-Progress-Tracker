@@ -105,7 +105,7 @@ function RatingLadder({ users }) {
                     className="w-px"
                     style={{
                       height: stem,
-                      background: `linear-gradient(to top, ${tier.color}00, ${tier.color}77)`,
+                      background: `linear-gradient(to top, transparent, color-mix(in srgb, ${tier.color} 47%, transparent))`,
                     }}
                   />
 
@@ -115,7 +115,7 @@ function RatingLadder({ users }) {
                       height: 7,
                       width: 7,
                       background: tier.color,
-                      boxShadow: `0 0 0 3px ${tier.color}22`,
+                      boxShadow: `0 0 0 3px color-mix(in srgb, ${tier.color} 13%, transparent)`,
                     }}
                     title={`${user.handle} — ${user.value}, ${tier.label}`}
                   />

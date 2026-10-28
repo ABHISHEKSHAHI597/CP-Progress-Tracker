@@ -31,14 +31,50 @@
   --color-up: #45c17f;
   --color-down: #ff5f56;
 
+  --color-ring: #3a414c;
+  --color-on-tier: #0b0d10;
+
   --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* Light theme: the same roles, re-tuned for a pale ground. Tier hues are
+   deepened so tinted text keeps its contrast on white. */
+:root[data-theme="light"] {
+  --color-ink: #f5f6f8;
+  --color-ink-2: #ffffff;
+  --color-ink-3: #eceef2;
+  --color-line: #d9dde3;
+  --color-line-soft: #e8ebef;
+
+  --color-paper: #15181d;
+  --color-mute: #5a606b;
+  --color-faint: #858b95;
+
+  --color-t0: #6e7683;
+  --color-t1: #1c9a5a;
+  --color-t2: #138b8b;
+  --color-t3: #3466d9;
+  --color-t4: #8a4fd6;
+  --color-t5: #d4701a;
+  --color-t6: #e2433a;
+  --color-t7: #c8261c;
+
+  --color-accent: #3466d9;
+  --color-up: #1c9a5a;
+  --color-down: #e2433a;
+  --color-ring: #b4bac3;
+  --color-on-tier: #ffffff;
 }
 
 @layer base {
   html {
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
   }
 
   body {
@@ -75,7 +111,7 @@
 
   ::selection {
     background: var(--color-t3);
-    color: #05070a;
+    color: var(--color-on-tier);
   }
 
   :focus-visible {
@@ -100,7 +136,7 @@
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #333a45;
+    background: var(--color-ring);
   }
 }
 
@@ -239,7 +275,7 @@
   font-size: 14px;
   min-height: 0;
   padding: 12px 14px;
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
 }
 
 .Toastify__toast-body {

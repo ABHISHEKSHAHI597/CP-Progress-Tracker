@@ -8,7 +8,7 @@ function Sparkline({ points, color, width = 72, height = 20 }) {
           y1={height / 2}
           x2={width}
           y2={height / 2}
-          stroke="#262b33"
+          stroke="var(--color-line)"
           strokeWidth="1"
           strokeDasharray="2 3"
         />

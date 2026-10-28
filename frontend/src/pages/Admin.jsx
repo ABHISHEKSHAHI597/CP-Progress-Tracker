@@ -183,7 +183,7 @@ function Admin() {
                   type="submit"
                   disabled={adding}
                   className="px-5 py-2.5 rounded-md bg-paper text-ink font-medium text-[14px]
-                             hover:bg-white disabled:opacity-60 transition-colors"
+                             hover:bg-paper/85 disabled:opacity-60 transition-colors"
                 >
                   {adding ? "Adding…" : "Add handle"}
                 </button>

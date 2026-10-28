@@ -28,7 +28,7 @@ function NotFound() {
 
       <Link
         to="/"
-        className="inline-block mt-6 px-4 py-2 rounded-md bg-paper text-ink text-[14px] font-medium hover:bg-white transition-colors"
+        className="inline-block mt-6 px-4 py-2 rounded-md bg-paper text-ink text-[14px] font-medium hover:bg-paper/85 transition-colors"
       >
         Go to the overview
       </Link>

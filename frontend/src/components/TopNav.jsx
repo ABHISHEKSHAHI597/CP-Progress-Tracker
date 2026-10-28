@@ -27,6 +27,54 @@ function Wordmark() {
   );
 }
 
+function readTheme() {
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+}
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState(readTheme);
+
+  const toggle = () => {
+    const next = theme === "light" ? "dark" : "light";
+
+    document.documentElement.dataset.theme = next;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", next === "light" ? "#f5f6f8" : "#0b0d10");
+
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Private windows can refuse storage; the toggle still works for the visit.
+    }
+
+    setTheme(next);
+  };
+
+  const label = theme === "light" ? "Switch to dark theme" : "Switch to light theme";
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={label}
+      title={label}
+      className="p-2 text-mute hover:text-paper transition-colors"
+    >
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+        {theme === "light" ? (
+          <path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" strokeLinejoin="round" />
+        ) : (
+          <>
+            <circle cx="10" cy="10" r="3.5" />
+            <path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4" />
+          </>
+        )}
+      </svg>
+    </button>
+  );
+}
+
 function TopNav() {
   const [open, setOpen] = useState(false);
 
@@ -77,23 +125,29 @@ function TopNav() {
           >
             Admin
           </NavLink>
+
+          <ThemeToggle />
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-expanded={open}
-          aria-label={open ? "Close menu" : "Open menu"}
-          className="md:hidden -mr-1 p-2 text-mute hover:text-paper"
-        >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
-            {open ? (
-              <path d="M5 5l10 10M15 5L5 15" strokeLinecap="round" />
-            ) : (
-              <path d="M3 6h14M3 13h14" strokeLinecap="round" />
-            )}
-          </svg>
-        </button>
+        <div className="md:hidden -mr-1 flex items-center">
+          <ThemeToggle />
+
+          <button
+            type="button"
+            onClick={() => setOpen((prev) => !prev)}
+            aria-expanded={open}
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="p-2 text-mute hover:text-paper"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
+              {open ? (
+                <path d="M5 5l10 10M15 5L5 15" strokeLinecap="round" />
+              ) : (
+                <path d="M3 6h14M3 13h14" strokeLinecap="round" />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
 
       {open && (

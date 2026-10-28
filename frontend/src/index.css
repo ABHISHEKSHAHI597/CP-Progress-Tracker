@@ -48,21 +48,21 @@
   --color-line-soft: #e8ebef;
 
   --color-paper: #15181d;
-  --color-mute: #5a606b;
-  --color-faint: #858b95;
+  --color-mute: #4a505a;
+  --color-faint: #646a75;
 
-  --color-t0: #6e7683;
-  --color-t1: #1c9a5a;
-  --color-t2: #138b8b;
-  --color-t3: #3466d9;
-  --color-t4: #8a4fd6;
-  --color-t5: #d4701a;
-  --color-t6: #e2433a;
-  --color-t7: #c8261c;
+  --color-t0: #5f6774;
+  --color-t1: #127a45;
+  --color-t2: #0d7272;
+  --color-t3: #2d5bc8;
+  --color-t4: #7a3dc6;
+  --color-t5: #a65108;
+  --color-t6: #c4302a;
+  --color-t7: #a81b13;
 
-  --color-accent: #3466d9;
-  --color-up: #1c9a5a;
-  --color-down: #e2433a;
+  --color-accent: #2d5bc8;
+  --color-up: #127a45;
+  --color-down: #c4302a;
   --color-ring: #b4bac3;
   --color-on-tier: #ffffff;
 }

@@ -1,3 +1,4 @@
+// Entry point: loads the environment, connects the database and starts the API.
 import { NODE_ENV, PORT } from "./src/config/env.js";
 
 import app from "./src/app.js";

@@ -2,6 +2,8 @@ import { ipAddress } from "@vercel/functions";
 import { next, rewrite } from "@vercel/functions/middleware";
 
 /**
+ * Vercel edge middleware for the API proxy.
+ *
  * Runs on Vercel, never in the browser. Forwards /api to the backend with a
  * secret header the backend checks (backend/src/middleware/proxyGate.js), so
  * the API only answers calls that came through here. It also passes on the

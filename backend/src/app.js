@@ -1,3 +1,4 @@
+// Express application: security headers, CORS, proxy gate and API routes.
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
